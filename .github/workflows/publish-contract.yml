@@ -28,10 +28,27 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew publish -x checkContract
 
+      - name: Display published version
+        id: artifact
+        shell: bash
+        run: |
+          shopt -s nullglob
+          jars=(build/libs/gestion-compte-contrat-*.jar)
+          if [ "${#jars[@]}" -ne 1 ]; then
+            echo "Expected exactly one contract JAR; found ${#jars[@]}." >&2
+            exit 1
+          fi
+          name="${jars[0]##*/}"
+          name="${name%.jar}"
+          version="${name#gestion-compte-contrat-}"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "## Published contract" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`com.awa.centrale:gestion-compte-contrat:$version\`" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload artifact
         uses: actions/upload-artifact@v5.0.0
         with:
-          name: gestion-compte-contrat
+          name: ${{ steps.artifact.outputs.name }}
           path: build/libs/*.jar
           if-no-files-found: error
           retention-days: 90
