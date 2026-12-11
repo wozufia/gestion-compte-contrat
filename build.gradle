@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.awa.centrale'
-version = '1.0.1'
+version = "1.0.1${System.getenv('PACKAGE_SUFFIX') ?: ''}"
 
 def contractFile = layout.projectDirectory.file('gestion-compte-contrat.yml')
 def stubsDir = layout.projectDirectory.dir('stubs')
@@ -40,7 +40,7 @@ tasks.register('jar', Jar) {
     group = 'build'
     description = 'Packages the contract as a JAR.'
     archiveBaseName = 'gestion-compte-contrat'
-    archiveVersion = ''
+    archiveVersion = project.version
     destinationDirectory = layout.buildDirectory.dir('libs')
     from(contractFile) {
         into ''
