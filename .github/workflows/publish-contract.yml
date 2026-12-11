@@ -11,8 +11,6 @@ permissions:
 
 jobs:
   publish-package:
-    env:
-      PACKAGE_SUFFIX: -${{ github.run_id }}-${{ github.run_attempt }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -24,23 +22,16 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Compute timestamp
-        id: ts
-        run: echo "value=$(date -u +'%d%m%Y%H%M')" >> "$GITHUB_OUTPUT"
-
-      - name: Build JAR
-        run: ./gradlew jar
-
-      - name: Upload merged artifact
-        uses: actions/upload-artifact@v5.0.0
-        with:
-          name: gestion-compte-contrat-${{ steps.ts.outputs.value }}
-          path: build/libs/*.jar
-          if-no-files-found: error
-          retention-days: 90
-
-      - name: Publish to GitHub Packages
+      - name: Build and publish
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew publish -x checkContract
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v5.0.0
+        with:
+          name: gestion-compte-contrat
+          path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 90
