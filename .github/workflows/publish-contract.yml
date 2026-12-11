@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   publish-package:
+    env:
+      PACKAGE_SUFFIX: -${{ github.run_id }}-${{ github.run_attempt }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
