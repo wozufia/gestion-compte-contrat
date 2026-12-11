@@ -22,13 +22,17 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Compute timestamp
+        id: ts
+        run: echo "value=$(date -u +'%d%m%Y%H%M')" >> "$GITHUB_OUTPUT"
+
       - name: Build JAR
         run: ./gradlew jar
 
       - name: Upload merged artifact
         uses: actions/upload-artifact@v5.0.0
         with:
-          name: gestion-contratv1
+          name: gestion-compte-contrat-${{ steps.ts.outputs.value }}
           path: build/libs/*.jar
           if-no-files-found: error
           retention-days: 90

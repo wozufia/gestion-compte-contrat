@@ -1,10 +1,11 @@
 openapi: 3.0.3
 info:
-  version: 1.0.0
+  version: 1.0.1
   title: API de gestion de compte
   description: API REST pour la gestion des comptes, utilisateurs, rôles et les authentifications.
   license:
     name: Proprietary
+    url: https://example.com/licenses/proprietary
 servers:
   - url: /api/comptes/v1
 
