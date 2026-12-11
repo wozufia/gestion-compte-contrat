@@ -14,13 +14,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Compute timestamp
+        id: ts
+        run: echo "value=$(date -u +'%d%m%Y%H%M')" >> "$GITHUB_OUTPUT"
+
       - name: Build contract JAR
         run: ./gradlew jar
 
       - name: Upload PR artifact
         uses: actions/upload-artifact@v5.0.0
         with:
-          name: gestion-contratv1-pr
+          name: gestion-compte-contrat-${{ steps.ts.outputs.value }}
           path: build/libs/*.jar
           if-no-files-found: error
           retention-days: 30
