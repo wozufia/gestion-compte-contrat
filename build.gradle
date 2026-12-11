@@ -1,10 +1,17 @@
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+
 plugins {
     id 'base'
     id 'maven-publish'
 }
 
+def timestamp = ZonedDateTime.now(ZoneId.of('America/Montreal'))
+        .format(DateTimeFormatter.ofPattern('ddMMyyyyHHmm'))
+
 group = 'com.awa.centrale'
-version = "1.0.1${System.getenv('PACKAGE_SUFFIX') ?: ''}"
+version = "1.0.1-${timestamp}"
 
 def contractFile = layout.projectDirectory.file('gestion-compte-contrat.yml')
 def stubsDir = layout.projectDirectory.dir('stubs')
@@ -71,11 +78,11 @@ publishing {
     }
 
     publications {
-        contract(MavenPublication) {
-            groupId = project.group
-            artifactId = 'gestion-compte-contrat'
-            version = project.version
-            artifact(tasks.named('jar'))
+        create('contract', MavenPublication) { MavenPublication publication ->
+            publication.groupId = project.group
+            publication.artifactId = 'gestion-compte-contrat'
+            publication.version = project.version
+            publication.artifact(tasks.named('jar'))
         }
     }
 }
