@@ -28,7 +28,7 @@ Coordonnées Maven :
 ```text
 groupId: com.awa.centrale
 artifactId: gestion-compte-contrat
-version: 1.0.0
+version: 1.0.1
 ```
 
 ## tester les stubs WireMock
